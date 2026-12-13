@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detecting Stress in Reddit Posts | Chun-Han Chang</title>
+  <meta name="description" content="A BDI 513 team project comparing a LIWC-feature logistic regression with a full-text model for classifying stress in Reddit text segments from the Dreaddit dataset.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/site.css">
+  <script src="../js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../index.html">Chun-Han Chang</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span class="nav-toggle-icon" aria-hidden="true"></span>
+        Menu
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html#work">Work</a></li>
+          <li><a href="../index.html#about">About</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <p class="breadcrumb"><a href="../index.html#work">&larr; All work</a></p>
+
+      <header class="project-header">
+        <span class="eyebrow">Text analytics &middot; Team project</span>
+        <h1>Detecting Stress in Reddit Posts: LIWC vs. Full-Text Models</h1>
+        <p class="project-summary">Can eight linguistic features flag stress in Reddit posts about as well as a model that reads the full text? I built the feature-based model and compared it with a teammate&rsquo;s full-text model.</p>
+
+        <dl class="facts">
+          <div>
+            <dt>Course</dt>
+            <dd>BDI 513 final project, team &ldquo;5 More Min&rdquo;</dd>
+          </div>
+          <div>
+            <dt>Date</dt>
+            <dd>Fall 2026</dd>
+          </div>
+          <div>
+            <dt>My role</dt>
+            <dd>Built Model A (LIWC logistic regression) and wrote the comparison analysis between Model A and Model B</dd>
+          </div>
+          <div>
+            <dt>Tools</dt>
+            <dd>Wolfram Mathematica</dd>
+          </div>
+        </dl>
+      </header>
+
+      <div class="prose">
+        <section class="project-section" aria-labelledby="problem">
+          <h2 id="problem">The question</h2>
+          <p>People often show stress in how they write, not only in what they write about. Our team asked how well a stress classifier can work on short Reddit text segments, and whether a compact, interpretable feature set can keep up with a model that uses the full text.</p>
+          <p>We used <strong>Dreaddit</strong>, a public dataset of labeled Reddit text segments from 10 communities, such as anxiety, ptsd, relationships, domesticviolence, and homeless. Each segment is labeled 1 (stress) or 0 (non-stress). The data has 2,838 training segments and 715 held-out test segments.</p>
+        </section>
+
+        <section class="project-section" aria-labelledby="what-i-did">
+          <h2 id="what-i-did">What I did</h2>
+          <p>This was a team project. A teammate built <strong>Model B</strong>, a full-text model. My parts were <strong>Model A</strong> and the comparison between the two models.</p>
+          <ol>
+            <li><strong>Built Model A.</strong> A logistic regression classifier on 8 LIWC linguistic features: Tone, Clout, Authentic, Analytic, anxiety, anger, sadness, and first-person singular (&ldquo;i&rdquo;).</li>
+            <li><strong>Tested a larger feature set.</strong> I compared the 8 features with an expanded 31-feature version using group-based five-fold cross-validation. Folds were grouped by post, so segments from the same post never appear in both training and validation.</li>
+            <li><strong>Compared Model A with Model B.</strong> On the 715 held-out test segments, I compared overall metrics, confusion matrices, which segments each model got wrong (with a McNemar exact test), and accuracy by community.</li>
+          </ol>
+        </section>
+
+        <section class="project-section" aria-labelledby="results">
+          <h2 id="results">Results</h2>
+
+          <h3>More LIWC features added little</h3>
+          <p>Going from 8 to 31 features raised every cross-validation metric by only about one point. F1 rose by 0.93 points.</p>
+
+          <div class="table-wrap" role="region" aria-labelledby="cv-caption" tabindex="0">
+            <table class="data-table">
+              <caption id="cv-caption">Cross-validation results (mean of 5 folds)</caption>
+              <thead>
+                <tr><th scope="col">Metric</th><th scope="col">8 features</th><th scope="col">31 features</th><th scope="col">Change</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Accuracy</th><td>73.51%</td><td>74.45%</td><td>+0.94</td></tr>
+                <tr><th scope="row">Precision</th><td>73.83%</td><td>74.61%</td><td>+0.78</td></tr>
+                <tr><th scope="row">Recall</th><td>76.89%</td><td>78.08%</td><td>+1.19</td></tr>
+                <tr><th scope="row">F1</th><td>75.27%</td><td>76.20%</td><td>+0.93</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>The held-out comparison below uses the 8-feature Model A.</p>
+
+          <h3>The full-text model was ahead, but only modestly</h3>
+          <p>Both models beat the 51.6% majority-class baseline by a wide margin. Model B scored higher on every metric, by 1.1 to 3.4 points.</p>
+
+          <figure class="figure">
+            <p class="figure-title" id="fig-metrics">Held-out test results (715 segments)</p>
+            <ul class="legend" aria-hidden="true">
+              <li><span class="swatch swatch-a"></span>Model A (LIWC, 8 features)</li>
+              <li><span class="swatch swatch-b"></span>Model B (full text)</li>
+            </ul>
+            <ul class="bar-chart" aria-labelledby="fig-metrics">
+              <li>
+                <div class="bar-group-label">Accuracy <small>dashed line = 51.6% baseline</small></div>
+                <div class="bar-row"><div class="bar-track" style="--baseline: 51.6%"><span class="bar bar-a" style="--value: 74.3%"></span><span class="bar-baseline" aria-hidden="true"></span></div><span class="bar-value">74.3%</span></div>
+                <div class="bar-row"><div class="bar-track" style="--baseline: 51.6%"><span class="bar bar-b" style="--value: 76.5%"></span><span class="bar-baseline" aria-hidden="true"></span></div><span class="bar-value">76.5%</span></div>
+              </li>
+              <li>
+                <div class="bar-group-label">Precision</div>
+                <div class="bar-row"><div class="bar-track"><span class="bar bar-a" style="--value: 73.2%"></span></div><span class="bar-value">73.2%</span></div>
+                <div class="bar-row"><div class="bar-track"><span class="bar bar-b" style="--value: 75.7%"></span></div><span class="bar-value">75.7%</span></div>
+              </li>
+              <li>
+                <div class="bar-group-label">Recall</div>
+                <div class="bar-row"><div class="bar-track"><span class="bar bar-a" style="--value: 79.1%"></span></div><span class="bar-value">79.1%</span></div>
+                <div class="bar-row"><div class="bar-track"><span class="bar bar-b" style="--value: 80.2%"></span></div><span class="bar-value">80.2%</span></div>
+              </li>
+              <li>
+                <div class="bar-group-label">F1</div>
+                <div class="bar-row"><div class="bar-track"><span class="bar bar-a" style="--value: 76.0%"></span></div><span class="bar-value">76.0%</span></div>
+                <div class="bar-row"><div class="bar-track"><span class="bar bar-b" style="--value: 77.9%"></span></div><span class="bar-value">77.9%</span></div>
+              </li>
+              <li>
+                <div class="bar-group-label">Specificity</div>
+                <div class="bar-row"><div class="bar-track"><span class="bar bar-a" style="--value: 69.1%"></span></div><span class="bar-value">69.1%</span></div>
+                <div class="bar-row"><div class="bar-track"><span class="bar bar-b" style="--value: 72.5%"></span></div><span class="bar-value">72.5%</span></div>
+              </li>
+            </ul>
+            <figcaption>Figure 1. Model A (gray) and Model B (green) on the same 715 held-out test segments. Each bar runs from 0% to 100%. The exact numbers are in the table below.</figcaption>
+          </figure>
+
+          <div class="table-wrap" role="region" aria-labelledby="test-caption" tabindex="0">
+            <table class="data-table">
+              <caption id="test-caption">Key numbers on the held-out test set (715 segments)</caption>
+              <thead>
+                <tr><th scope="col">Metric</th><th scope="col">Model A (LIWC, 8)</th><th scope="col">Model B (full text)</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Accuracy</th><td>74.3%</td><td class="is-better">76.5%</td></tr>
+                <tr><th scope="row">Precision</th><td>73.2%</td><td class="is-better">75.7%</td></tr>
+                <tr><th scope="row">Recall</th><td>79.1%</td><td class="is-better">80.2%</td></tr>
+                <tr><th scope="row">F1</th><td>76.0%</td><td class="is-better">77.9%</td></tr>
+                <tr><th scope="row">Specificity</th><td>69.1%</td><td class="is-better">72.5%</td></tr>
+                <tr><th scope="row">False negative rate (lower is better)</th><td>20.9%</td><td class="is-better">19.8%</td></tr>
+                <tr class="muted"><th scope="row">Majority-class baseline accuracy</th><td colspan="2">51.6%</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <figure class="figure">
+            <p class="figure-title">Confusion matrices on the held-out test set</p>
+            <div class="matrix-grid">
+              <div class="table-wrap" role="region" aria-labelledby="cm-a" tabindex="0">
+                <table class="data-table matrix">
+                  <caption id="cm-a">Model A (LIWC, 8 features)</caption>
+                  <thead>
+                    <tr><th scope="col"><span class="visually-hidden">Actual label</span></th><th scope="col">Predicted non-stress</th><th scope="col">Predicted stress</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row">Actual non-stress</th><td class="cell-correct">239<small>TN</small></td><td class="cell-error">107<small>FP</small></td></tr>
+                    <tr><th scope="row">Actual stress</th><td class="cell-error">77<small>FN</small></td><td class="cell-correct">292<small>TP</small></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="table-wrap" role="region" aria-labelledby="cm-b" tabindex="0">
+                <table class="data-table matrix">
+                  <caption id="cm-b">Model B (full text)</caption>
+                  <thead>
+                    <tr><th scope="col"><span class="visually-hidden">Actual label</span></th><th scope="col">Predicted non-stress</th><th scope="col">Predicted stress</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row">Actual non-stress</th><td class="cell-correct">251<small>TN</small></td><td class="cell-error">95<small>FP</small></td></tr>
+                    <tr><th scope="row">Actual stress</th><td class="cell-error">73<small>FN</small></td><td class="cell-correct">296<small>TP</small></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <figcaption>Figure 2. Correct predictions are shaded green and errors red. Model B made 12 fewer false positives and 4 fewer false negatives than Model A.</figcaption>
+          </figure>
+
+          <h3>Do the models make the same mistakes?</h3>
+          <p>Mostly not. Only 90 segments fooled both models. On 172 others, one model was right and the other was wrong.</p>
+
+          <figure class="figure">
+            <div class="table-wrap" role="region" aria-labelledby="agree-caption" tabindex="0" style="margin: 0">
+              <table class="data-table matrix">
+                <caption id="agree-caption">Correctness of each model on the same 715 test segments</caption>
+                <thead>
+                  <tr><th scope="col"><span class="visually-hidden">Model A</span></th><th scope="col">Model B correct</th><th scope="col">Model B wrong</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">Model A correct</th><td class="cell-correct">453<small>63.4%</small></td><td>78<small>10.9%</small></td></tr>
+                  <tr><th scope="row">Model A wrong</th><td>94<small>13.1%</small></td><td class="cell-error">90<small>12.6%</small></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <figcaption>Figure 3. Only 12.6% of segments fooled both models. A McNemar exact test on the 78 and 94 disagreements gives p = 0.25.</figcaption>
+          </figure>
+
+          <div class="callout">
+            <p><strong>The accuracy difference is not statistically significant</strong> (McNemar exact test, p = 0.25). The full-text model&rsquo;s advantage is modest.</p>
+          </div>
+
+          <p>The same pattern holds for missed stress. Of the 369 stress segments, both models missed 34. Model A alone missed 43, and Model B alone missed 39. So most segments missed by one model were caught by the other. My hypothesis is that the two approaches pick up partly different signals.</p>
+
+          <h3>Results differ by community</h3>
+          <p>Model B led in five of the seven larger communities, Model A led in ptsd, and the two tied in survivorsofabuse. The biggest gap was in homeless: 61.5% for Model A vs. 76.9% for Model B.</p>
+
+          <figure class="figure">
+            <p class="figure-title" id="fig-community">Accuracy by community (held-out test set)</p>
+            <ul class="legend" aria-hidden="true">
+              <li><span class="swatch swatch-a"></span>Model A (LIWC, 8 features)</li>
+              <li><span class="swatch swatch-b"></span>Model B (full text)</li>
+            </ul>
+            <ul class="bar-chart" aria-labelledby="fig-community">
+              <li>
+                <div class="bar-group-label">anxiety <small>n = 147</small></div>
+                <div class="bar-row"><div class="bar-track"><span class="bar bar-a" style="--value: 76.9%"></span></div><span class="bar-value">76.9%</span></div>
+                <div class="bar-row"><div class="bar-track"><span class="bar bar-b" style="--value: 79.6%"></span></div><span class="bar-value">79.6%</span></div>
+              </li>
+              <li>
+                <div class="bar-group-label">relationships <small>n = 142</small></div>
+                <div class="bar-row"><div class="bar-track"><span class="bar bar-a" style="--value: 68.3%"></span></div><span class="bar-value">68.3%</span></div>
+                <div class="bar-row"><div class="bar-track"><span class="bar bar-b" style="--value: 73.2%"></span></div><span class="bar-value">73.2%</span></div>
+              </li>
+              <li>
+                <div class="bar-group-label">ptsd <small>n = 127</small></div>
+                <div class="bar-row"><div class="bar-track"><span class="bar bar-a" style="--value: 79.5%"></span></div><span class="bar-value">79.5%</span></div>
+                <div class="bar-row"><div class="bar-track"><span class="bar bar-b" style="--value: 76.4%"></span></div><span class="bar-value">76.4%</span></div>
+              </li>
+              <li>
+                <div class="bar-group-label">domesticviolence <small>n = 72</small></div>
+                <div class="bar-row"><div class="bar-track"><span class="bar bar-a" style="--value: 76.4%"></span></div><span class="bar-value">76.4%</span></div>
+                <div class="bar-row"><div class="bar-track"><span class="bar bar-b" style="--value: 77.8%"></span></div><span class="bar-value">77.8%</span></div>
+              </li>
+              <li>
+                <div class="bar-group-label">survivorsofabuse <small>n = 70</small></div>
+                <div class="bar-row"><div class="bar-track"><span class="bar bar-a" style="--value: 71.4%"></span></div><span class="bar-value">71.4%</span></div>
+                <div class="bar-row"><div class="bar-track"><span class="bar bar-b" style="--value: 71.4%"></span></div><span class="bar-value">71.4%</span></div>
+              </li>
+              <li>
+                <div class="bar-group-label">assistance <small>n = 66</small></div>
+                <div class="bar-row"><div class="bar-track"><span class="bar bar-a" style="--value: 80.3%"></span></div><span class="bar-value">80.3%</span></div>
+                <div class="bar-row"><div class="bar-track"><span class="bar bar-b" style="--value: 84.8%"></span></div><span class="bar-value">84.8%</span></div>
+              </li>
+              <li>
+                <div class="bar-group-label">homeless <small>n = 52</small></div>
+                <div class="bar-row"><div class="bar-track"><span class="bar bar-a" style="--value: 61.5%"></span></div><span class="bar-value">61.5%</span></div>
+                <div class="bar-row"><div class="bar-track"><span class="bar bar-b" style="--value: 76.9%"></span></div><span class="bar-value">76.9%</span></div>
+              </li>
+            </ul>
+            <figcaption>Figure 4. Accuracy for the seven communities with at least 50 test segments. Three smaller communities, almosthomeless (n = 19), stress (n = 14), and food_pantry (n = 6), are too small to interpret and are left out.</figcaption>
+          </figure>
+
+          <p>Homeless also had the largest gap in stress recall: 50.0% for Model A vs. 72.2% for Model B. That rests on only 18 stress segments, so it is a lead to follow up, not a firm finding.</p>
+
+          <figure class="figure figure--image">
+            <a href="../assets/stress-recall-by-community-cropped.png" aria-label="Open the recall chart full size"><img src="../assets/stress-recall-by-community-cropped.png" alt="Horizontal bar chart of stress-class recall by community for Model A in blue and Model B in orange. In the homeless community, recall is 50.0% for Model A and 72.2% for Model B. Communities marked with an asterisk have too few stress segments to interpret." loading="lazy" width="1580" height="1040"></a>
+            <figcaption>Figure 5. Stress-class recall by community, as exported from Mathematica (Model A in blue, Model B in orange). Each label shows the number of stress segments; communities marked with an asterisk are too small to interpret. Select the chart to open it full size.</figcaption>
+          </figure>
+        </section>
+
+        <section class="project-section" aria-labelledby="learned">
+          <h2 id="learned">What I learned and limitations</h2>
+          <ul>
+            <li><strong>A small, interpretable feature set got close.</strong> Eight LIWC features came within about two points of the full-text model on accuracy and F1, and the gap was not statistically significant.</li>
+            <li><strong>Error overlap tells more than accuracy alone.</strong> The models disagreed on 172 segments, which suggests they capture partly different signals.</li>
+            <li><strong>Overall numbers hide differences between groups.</strong> Breaking results down by community showed where each model was weaker, and where the sample was too small to judge.</li>
+          </ul>
+          <p><strong>Limitations</strong></p>
+          <ul>
+            <li>Dreaddit is a selected, annotated sample, not a random sample of Reddit communities.</li>
+            <li>A stress label is not a diagnosis.</li>
+            <li>LIWC measures writing patterns, not the cause of stress.</li>
+          </ul>
+          <p><strong>Use of AI tools.</strong> The Mathematica code was written with help from ChatGPT and Claude. I designed the analysis, reviewed and ran the code, checked the outputs, and interpreted the results.</p>
+        </section>
+
+        <section class="project-section" aria-labelledby="links">
+          <h2 id="links">Links</h2>
+          <ul class="link-list">
+            <li><span class="todo">[TODO: link to the project report, slides, or code, if you want to share one]</span></li>
+            <li><span class="todo">[TODO: link to the Dreaddit dataset or paper]</span></li>
+            <li><a href="../index.html#work">&larr; Back to all work</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="year">2026</span> Chun-Han Chang</p>
+      <p><a href="#main">Back to top</a></p>
+    </div>
+  </footer>
+</body>
+</html>
