@@ -751,3 +751,147 @@ p:last-child { margin-bottom: 0; }
 }
 .figure--image a { display: block; }
 .figure--image a:hover img { opacity: 0.92; }
+
+/* ---------- Star schema diagram ---------- */
+.schema {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.schema > li + li { margin-top: 0; }
+.schema-node {
+  position: relative;
+  padding: var(--space-4);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+}
+.schema-node h4 {
+  margin: 0 0 var(--space-1);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+.schema-node p { margin: 0; font-size: 0.85rem; }
+.schema-node .schema-join {
+  display: block;
+  margin-top: var(--space-2);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+.schema-node--fact {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #e8f4f0;
+}
+.schema-node--fact h4 { color: #fff; font-size: 1.05rem; }
+.schema-node--fact .schema-join { color: #cde7df; }
+.schema-node--mine { border: 2px solid var(--accent); background: var(--surface); }
+.schema-tag {
+  display: inline-block;
+  margin-bottom: var(--space-2);
+  padding: 0.1rem 0.5rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--accent);
+  border-radius: 999px;
+}
+
+/* Phones: fact table first, dimensions stacked beneath with a connector line */
+.schema-node--fact { order: -1; }
+@media (max-width: 719px) {
+  .schema { padding-left: var(--space-4); border-left: 2px solid var(--line); }
+  .schema-node::before {
+    content: "";
+    position: absolute;
+    left: calc(-1 * var(--space-4) - 2px);
+    top: 50%;
+    width: var(--space-4);
+    border-top: 2px solid var(--line);
+  }
+  .schema-node--fact::before { display: none; }
+}
+
+/* Wider screens: fact table in the center, dimensions around it */
+@media (min-width: 720px) {
+  .schema {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1fr);
+    grid-template-areas:
+      ".     top    ."
+      "left  fact   right"
+      ".     bottom .";
+    gap: var(--space-6) var(--space-6);
+    align-items: center;
+  }
+  .schema-node--fact { order: 0; grid-area: fact; }
+  .schema-pos-top { grid-area: top; }
+  .schema-pos-left { grid-area: left; }
+  .schema-pos-right { grid-area: right; }
+  .schema-pos-bottom { grid-area: bottom; }
+  .schema-node::after { content: ""; position: absolute; border-color: var(--ink-faint); border-style: dashed; border-width: 0; }
+  .schema-pos-top::after { left: 50%; top: 100%; height: var(--space-6); border-left-width: 2px; }
+  .schema-pos-bottom::after { left: 50%; bottom: 100%; height: var(--space-6); border-left-width: 2px; }
+  .schema-pos-left::after { top: 50%; left: 100%; width: var(--space-6); border-top-width: 2px; }
+  .schema-pos-right::after { top: 50%; right: 100%; width: var(--space-6); border-top-width: 2px; }
+}
+
+/* Highlight box for a single headline result */
+.result-card {
+  display: grid;
+  gap: var(--space-4);
+  margin: var(--space-5) 0;
+  padding: var(--space-5);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--accent);
+  border-radius: var(--radius);
+}
+.result-card h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+.result-card .result-sub { margin: var(--space-1) 0 0; color: var(--ink-faint); font-size: 0.9rem; }
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin: 0;
+}
+@media (min-width: 640px) {
+  .stat-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.stat-grid dt { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-faint); }
+.stat-grid dd { margin: var(--space-1) 0 0; font-size: 1.3rem; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+.stat-grid .stat-accent dd { color: var(--accent); }
+.project-section h3.first-sub { margin-top: 0; }
+.result-note { margin: 0; color: var(--ink-soft); }
+.project-section .schema-node p { color: var(--ink-soft); }
+.project-section .schema-node--fact p { color: #e8f4f0; }
+
+/* Tables of words rather than numbers */
+.data-table--text td { text-align: left; white-space: normal; }
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.88em;
+  padding: 0.1em 0.35em;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  overflow-wrap: anywhere;
+}
+.schema-node--fact code { background: transparent; border-color: rgba(255,255,255,0.3); color: #fff; }
