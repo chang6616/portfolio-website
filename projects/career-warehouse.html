@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Career Trade-off Data Warehouse | Chun-Han Chang</title>
+  <meta name="description" content="A BADM 554 team project: a DuckDB star schema and BigQuery tables that rank occupation and area combinations by pay, employment, and living cost for Gies graduate students.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/site.css">
+  <script src="../js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../index.html">Chun-Han Chang</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span class="nav-toggle-icon" aria-hidden="true"></span>
+        Menu
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html#work">Work</a></li>
+          <li><a href="../index.html#about">About</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <p class="breadcrumb"><a href="../index.html#work">&larr; All work</a></p>
+
+      <header class="project-header">
+        <span class="eyebrow">Data engineering &middot; Team project</span>
+        <h1>Career Trade-off Data Warehouse</h1>
+        <p class="project-summary">A data warehouse that scores occupation and area combinations on pay, employment, and living cost, to help Gies graduate students compare business career paths.</p>
+
+        <dl class="facts">
+          <div>
+            <dt>Course</dt>
+            <dd>BADM 554 (Gies College of Business), team project of AN1 Team 06</dd>
+          </div>
+          <div>
+            <dt>Date</dt>
+            <dd>Fall 2026</dd>
+          </div>
+          <div>
+            <dt>My role</dt>
+            <dd>Built the O*NET skills pipeline, loaded and verified the published table in BigQuery, optimized the ranking query, and implemented the balance score</dd>
+          </div>
+          <div>
+            <dt>Tools</dt>
+            <dd>DuckDB, SQL, Google BigQuery, OpenAI Codex (code review and implementation help)</dd>
+          </div>
+        </dl>
+      </header>
+
+      <div class="prose">
+        <section class="project-section" aria-labelledby="problem">
+          <h2 id="problem">The question</h2>
+          <p>Our stakeholder was Gies graduate students choosing a business-related career path. A high salary means less if jobs are scarce or rent is high.</p>
+          <p>So we asked: <strong>which occupation and area combinations offer the best balance of annual pay, existing employment, and local affordability?</strong> Skills and benefits are shown as context, not scored.</p>
+          <p>Each team member brought in one data source:</p>
+          <div class="table-wrap" role="region" aria-labelledby="sources-caption" tabindex="0">
+            <table class="data-table data-table--text">
+              <caption id="sources-caption">Data sources and owners</caption>
+              <thead>
+                <tr><th scope="col">Data source</th><th scope="col">What it adds</th><th scope="col">Owner</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">BLS OEWS, May 2023</th><td>Wages and employment</td><td>Mei-Shiuan Du</td></tr>
+                <tr><th scope="row">US cost of living by county</th><td>Living cost</td><td>David Zhang</td></tr>
+                <tr><th scope="row">NSCG 2023 sample</th><td>Benefits</td><td>Zhehao Qian</td></tr>
+                <tr><th scope="row">O*NET</th><td>Essential skills</td><td><strong>Me</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Zhehao Qian was the team&rsquo;s integrator.</p>
+        </section>
+
+        <section class="project-section" aria-labelledby="what-i-did">
+          <h2 id="what-i-did">What I did</h2>
+          <h3 class="first-sub">The team&rsquo;s warehouse</h3>
+          <p>The warehouse is a DuckDB star schema. The main fact table has one row per occupation in one OEWS area. Every enrichment is joined with a LEFT JOIN, so no occupation-area row is dropped when a source has no match.</p>
+
+          <figure class="figure">
+            <p class="figure-title" id="schema-title">Star schema</p>
+            <ul class="schema" aria-labelledby="schema-title">
+              <li class="schema-node schema-node--fact">
+                <h4>Fact: occupation &times; area</h4>
+                <p>One row per occupation in one OEWS area.</p>
+                <span class="schema-join">185,951 rows &middot; 176,733 published</span>
+              </li>
+              <li class="schema-node schema-pos-top">
+                <h4>Area and occupation</h4>
+                <p>BLS OEWS, May 2023: wages and employment.</p>
+                <span class="schema-join">Defines the fact grain</span>
+              </li>
+              <li class="schema-node schema-node--mine schema-pos-left">
+                <span class="schema-tag">My part</span>
+                <h4>Skills</h4>
+                <p>O*NET skills: <code>dim_skill_ranking</code> and <code>occupation_top3_skills</code>.</p>
+                <span class="schema-join">LEFT JOIN on occupation code</span>
+              </li>
+              <li class="schema-node schema-pos-right">
+                <h4>Living cost</h4>
+                <p>US cost of living by county, for one adult.</p>
+                <span class="schema-join">LEFT JOIN via area-to-county crosswalk (county FIPS)</span>
+              </li>
+              <li class="schema-node schema-pos-bottom">
+                <h4>Benefits</h4>
+                <p>NSCG 2023 benefits survey sample.</p>
+                <span class="schema-join">LEFT JOIN</span>
+              </li>
+            </ul>
+            <figcaption>Figure 1. The fact table sits at the center, and every enrichment joins to it with a LEFT JOIN. Living cost feeds the balance score; skills and benefits are context only. The outlined skills dimension is the part I built.</figcaption>
+          </figure>
+
+          <h3>The balance score</h3>
+          <p>Each row gets three percentile scores from 0 to 100, with equal weight:</p>
+          <ul>
+            <li><strong>Salary:</strong> higher is better.</li>
+            <li><strong>Employment:</strong> higher is better.</li>
+            <li><strong>Living cost for one adult:</strong> lower is better.</li>
+          </ul>
+          <p>The balance score is the average of the three. Rows without all three inputs get no score and are not published.</p>
+
+          <h3>My part</h3>
+          <ol>
+            <li><strong>Built the O*NET skills pipeline.</strong> I extracted 18,200 source rows, kept only Importance-scale measurements, and ranked the skills for each occupation. I mapped O*NET-SOC codes to OEWS occupation codes with the 2019-to-SOC crosswalk. I added checks for duplicate measurements, unmapped occupations, and repeated mappings.</li>
+            <li><strong>Loaded and verified the BigQuery table.</strong> I loaded the published fact table into Google BigQuery and confirmed that its row count, distinct keys, and top-10 ranking matched DuckDB.</li>
+            <li><strong>Optimized the ranking query.</strong> I replaced <code>SELECT *</code> with only the 9 columns the query needs. I chose not to partition or cluster the table, because the query reads every row from a single release.</li>
+            <li><strong>Reviewed the integration and built the score.</strong> With help from OpenAI Codex, I reviewed the integration SQL, added FIPS corrections for independent cities, and implemented the equal-weight percentile balance score.</li>
+          </ol>
+        </section>
+
+        <section class="project-section" aria-labelledby="results">
+          <h2 id="results">Results</h2>
+
+          <h3>Top-ranked combination</h3>
+          <div class="result-card">
+            <div>
+              <h4>General and Operations Managers in Akron, Ohio</h4>
+              <p class="result-sub">Rank 1 of 176,733 scored occupation-area combinations</p>
+            </div>
+            <dl class="stat-grid">
+              <div class="stat-accent"><dt>Balance score</dt><dd>96.18</dd></div>
+              <div><dt>Annual salary</dt><dd>$114,950</dd></div>
+              <div><dt>Employment</dt><dd>8,680</dd></div>
+              <div><dt>Annual living cost</dt><dd>$32,178</dd></div>
+            </dl>
+            <p class="result-note"><strong>Top three skills:</strong> Reading Comprehension, Active Listening, Speaking.</p>
+          </div>
+
+          <h3>Key numbers</h3>
+          <div class="table-wrap" role="region" aria-labelledby="keys-caption" tabindex="0">
+            <table class="data-table">
+              <caption id="keys-caption">Warehouse and skills pipeline</caption>
+              <thead>
+                <tr><th scope="col">Item</th><th scope="col">Rows</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Occupation-area rows in the fact table</th><td>185,951</td></tr>
+                <tr><th scope="row">Rows with a complete balance score (published)</th><td>176,733</td></tr>
+                <tr><th scope="row">O*NET source rows extracted</th><td>18,200</td></tr>
+                <tr><th scope="row"><code>dim_skill_ranking</code></th><td>9,100</td></tr>
+                <tr><th scope="row"><code>occupation_top3_skills</code></th><td>785</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>BigQuery query optimization</h3>
+          <p>Selecting only the 9 needed columns cut the data processed by about 27.7% and the slot time from 100 to 55 slot-ms.</p>
+
+          <figure class="figure">
+            <p class="figure-title" id="fig-opt">Ranking query before and after optimization</p>
+            <ul class="legend" aria-hidden="true">
+              <li><span class="swatch swatch-a"></span>Before (<code>SELECT *</code>)</li>
+              <li><span class="swatch swatch-b"></span>After (9 columns)</li>
+            </ul>
+            <ul class="bar-chart" aria-labelledby="fig-opt">
+              <li>
+                <div class="bar-group-label">Data processed <small>MB</small></div>
+                <div class="bar-row"><div class="bar-track"><span class="bar bar-a" style="--value: 100%"></span></div><span class="bar-value">37.41</span></div>
+                <div class="bar-row"><div class="bar-track"><span class="bar bar-b" style="--value: 72.3%"></span></div><span class="bar-value">27.05</span></div>
+              </li>
+              <li>
+                <div class="bar-group-label">Slot time <small>slot-ms</small></div>
+                <div class="bar-row"><div class="bar-track"><span class="bar bar-a" style="--value: 100%"></span></div><span class="bar-value">100</span></div>
+                <div class="bar-row"><div class="bar-track"><span class="bar bar-b" style="--value: 55%"></span></div><span class="bar-value">55</span></div>
+              </li>
+            </ul>
+            <figcaption>Figure 2. Each pair of bars is scaled to the &ldquo;before&rdquo; value. The optimized query processed 27.05 MB instead of 37.41 MB, and used 55 slot-ms instead of 100.</figcaption>
+          </figure>
+
+          <div class="table-wrap" role="region" aria-labelledby="opt-caption" tabindex="0">
+            <table class="data-table">
+              <caption id="opt-caption">Ranking query in BigQuery</caption>
+              <thead>
+                <tr><th scope="col">Measure</th><th scope="col">Before</th><th scope="col">After</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Columns selected</th><td>All (<code>SELECT *</code>)</td><td class="is-better">9</td></tr>
+                <tr><th scope="row">Data processed</th><td>37.41 MB</td><td class="is-better">27.05 MB</td></tr>
+                <tr><th scope="row">Slot time</th><td>100 slot-ms</td><td class="is-better">55 slot-ms</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="project-section" aria-labelledby="learned">
+          <h2 id="learned">What I learned and limitations</h2>
+          <ul>
+            <li><strong>Crosswalks need their own checks.</strong> Mapping O*NET-SOC codes to OEWS codes, and OEWS areas to counties, is where rows can quietly go missing or repeat. Testing for unmapped occupations and repeated mappings made the joins trustworthy.</li>
+            <li><strong>Verify after every move.</strong> Comparing row counts, distinct keys, and the top-10 ranking between DuckDB and BigQuery confirmed that nothing changed when the table moved.</li>
+            <li><strong>Small query choices add up.</strong> Selecting only the needed columns cut data processed by about 27.7%. Partitioning or clustering would not have helped a query that reads all rows from one release.</li>
+          </ul>
+          <p><strong>Limitations</strong></p>
+          <ul>
+            <li>Employment counts existing jobs, not job openings.</li>
+            <li>Living cost is a county-based proxy for each OEWS area.</li>
+            <li>The equal weights are a design choice. Skills and benefits are context only and do not affect the score.</li>
+          </ul>
+          <p><strong>Use of AI tools.</strong> I used OpenAI Codex to help review the integration SQL, add the independent-city FIPS corrections, and implement the balance score.</p>
+        </section>
+
+        <section class="project-section" aria-labelledby="links">
+          <h2 id="links">Links</h2>
+          <p>The course repository is private, so it is not linked here.</p>
+          <ul class="link-list">
+            <li><a href="../index.html#work">&larr; Back to all work</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="year">2026</span> Chun-Han Chang</p>
+      <p><a href="#main">Back to top</a></p>
+    </div>
+  </footer>
+</body>
+</html>
