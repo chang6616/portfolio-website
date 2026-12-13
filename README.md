@@ -27,3 +27,4 @@ js/site.js        Mobile menu toggle and header behavior
 assets/           Photos, charts, slides, and other project media
 projects/         One page per work item (added in later sessions)
 ```
+
