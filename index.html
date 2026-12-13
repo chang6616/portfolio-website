@@ -1,33 +1,253 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portfolio</title>
+  <title>Chun-Han Chang | Business Analytics Portfolio</title>
+  <meta name="description" content="Portfolio of Chun-Han Chang, M.S. in Business Analytics student at the University of Illinois Urbana-Champaign: data analytics, business process automation, and education technology projects.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-  <style>
-    *, *::before, *::after { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      font-family: "Inter", system-ui, sans-serif;
-      background: #f7f7f5;
-      color: #1d1d1f;
-      padding: 2rem 1.25rem;
-    }
-    main { max-width: 40rem; text-align: center; }
-    h1 { font-size: clamp(2rem, 6vw, 3rem); margin: 0 0 0.75rem; }
-    p { font-size: 1.125rem; line-height: 1.6; color: #55555a; margin: 0; }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/site.js" defer></script>
 </head>
 <body>
-  <main>
-    <h1>Portfolio</h1>
-    <p>Projects in data analytics, business, and more. New work is on the way.</p>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html">Chun-Han Chang</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span class="nav-toggle-icon" aria-hidden="true"></span>
+        Menu
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html#work">Work</a></li>
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">M.S. in Business Analytics &middot; University of Illinois Urbana-Champaign</span>
+        <h1>Business analytics student who turns data into decisions</h1>
+        <p class="hero-lede">I&rsquo;m Chun-Han Chang, a graduate student at the Gies College of Business. My work spans data analytics, business process automation, and education technology.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#work">View my work</a>
+          <a class="button button-secondary" href="#contact">Get in touch</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <div class="about-grid">
+          <figure class="about-photo">
+            <img src="assets/profile.jpg" alt="Portrait of Chun-Han Chang standing in front of a cornfield" width="900" height="675">
+          </figure>
+          <div class="about-text">
+            <span class="eyebrow">About</span>
+            <h2 id="about-title">Hi, I&rsquo;m Chun-Han</h2>
+            <p>I&rsquo;m pursuing an M.S. in Business Analytics at the Gies College of Business, University of Illinois Urbana-Champaign. Before Illinois, I earned a B.Eng. at National Taiwan Normal University (NTNU) in Technology Application and Human Resource Development, with a second major in Business Administration.</p>
+            <p>I&rsquo;m interested in how data analytics, business process automation, and education technology can help teams and learners work better.</p>
+
+            <dl class="fact-list">
+              <div>
+                <dt>Education</dt>
+                <dd>M.S. in Business Analytics, University of Illinois Urbana-Champaign<span>Gies College of Business &middot; Expected December 2027</span></dd>
+                <dd>B.Eng., National Taiwan Normal University (NTNU), 2024<span>Technology Application and Human Resource Development &middot; Second major in Business Administration</span></dd>
+              </div>
+              <div>
+                <dt>Interests</dt>
+                <dd>
+                  <ul class="tag-list">
+                    <li>Data analytics</li>
+                    <li>Business process automation</li>
+                    <li>Education technology</li>
+                  </ul>
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="work" aria-labelledby="work-title">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Work</span>
+          <h2 id="work-title">Selected projects</h2>
+          <p>Analytics, business, and education projects from my graduate coursework, internship, and undergraduate studies. Full write-ups are on the way.</p>
+        </div>
+
+        <ul class="work-grid">
+          <li>
+            <article class="card">
+              <div class="card-media">
+                <img src="assets/stress-overall-metrics.png" alt="Bar chart comparing accuracy, precision, recall, and F1 for the LIWC model and the full-text model" loading="lazy" width="1806" height="1597">
+              </div>
+              <div class="card-body">
+                <div class="card-meta">
+                  <span class="card-category">Text analytics</span>
+                  <span class="badge">Coming soon</span>
+                </div>
+                <h3>Detecting Stress in Reddit Posts: LIWC vs. Full-Text Models</h3>
+                <p>BDI 513, text classification in Mathematica.</p>
+              </div>
+            </article>
+          </li>
+
+          <li>
+            <article class="card">
+              <div class="card-media card-media--icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/></svg>
+              </div>
+              <div class="card-body">
+                <div class="card-meta">
+                  <span class="card-category">Data engineering</span>
+                  <span class="badge">Coming soon</span>
+                </div>
+                <h3>Career Trade-off Data Warehouse</h3>
+                <p>BADM 554 team project, DuckDB and BigQuery.</p>
+              </div>
+            </article>
+          </li>
+
+          <li>
+            <article class="card">
+              <div class="card-media card-media--top">
+                <img src="assets/home-sales-screenshot.png" alt="Screenshot of the College-Town Home Sales site, showing its title, summary, and filter controls" loading="lazy" width="1918" height="945">
+              </div>
+              <div class="card-body">
+                <div class="card-meta">
+                  <span class="card-category">Data visualization</span>
+                  <span class="badge">Coming soon</span>
+                </div>
+                <h3>College-Town Home Sales Explorer</h3>
+                <p>Interactive data site, 35,442 home sales.</p>
+              </div>
+            </article>
+          </li>
+
+          <li>
+            <article class="card">
+              <div class="card-media">
+                <img src="assets/signlanguage-poster.jpg" alt="Project poster for Sign Talker, an AI sign language recognition learning system" loading="lazy" width="2000" height="1415">
+              </div>
+              <div class="card-body">
+                <div class="card-meta">
+                  <span class="card-category">Education technology</span>
+                  <span class="badge">Coming soon</span>
+                </div>
+                <h3>Sign Talker: AI Sign Language Learning Platform and Pilot Study</h3>
+                <p>NTNU capstone, 72 students.</p>
+              </div>
+            </article>
+          </li>
+
+          <li>
+            <article class="card">
+              <div class="card-media">
+                <img src="assets/scrum-slide-01.png" alt="Title slide of the presentation Scrum Introduction" loading="lazy" width="1467" height="825">
+              </div>
+              <div class="card-body">
+                <div class="card-meta">
+                  <span class="card-category">Business process</span>
+                  <span class="badge">Coming soon</span>
+                </div>
+                <h3>Introducing Scrum to an IP Team</h3>
+                <p>Internship presentation.</p>
+              </div>
+            </article>
+          </li>
+
+          <li>
+            <article class="card">
+              <div class="card-media card-media--icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>
+              </div>
+              <div class="card-body">
+                <div class="card-meta">
+                  <span class="card-category">Automation</span>
+                  <span class="badge">Coming soon</span>
+                </div>
+                <h3>Automating a Monthly Patent Review Workbook with VBA</h3>
+                <p>Internship case study.</p>
+              </div>
+            </article>
+          </li>
+
+          <li>
+            <article class="card">
+              <div class="card-media">
+                <img src="assets/drone-camp-group.jpg" alt="Group photo of participants and staff at the drone workshop" loading="lazy" width="1754" height="1240">
+              </div>
+              <div class="card-body">
+                <div class="card-meta">
+                  <span class="card-category">Curriculum design</span>
+                  <span class="badge">Coming soon</span>
+                </div>
+                <h3>The Lost Flying Stone: A Story-Based Drone Workshop</h3>
+                <p>Curriculum design.</p>
+              </div>
+            </article>
+          </li>
+
+          <li>
+            <article class="card">
+              <div class="card-media">
+                <img src="assets/signclub-2.jpg" alt="Two members of the sign language performance club performing on stage under colored lights" loading="lazy" width="1694" height="1124">
+              </div>
+              <div class="card-body">
+                <div class="card-meta">
+                  <span class="card-category">Leadership</span>
+                  <span class="badge">Coming soon</span>
+                </div>
+                <h3>Sign Language Performance Club</h3>
+                <p>President, performance video.</p>
+              </div>
+            </article>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Contact</span>
+          <h2 id="contact-title">Let&rsquo;s connect</h2>
+          <p>I&rsquo;m happy to talk about analytics roles, projects, or anything on this site.</p>
+        </div>
+        <ul class="contact-list">
+          <li>
+            <a class="contact-item" href="mailto:chunhan3@illinois.edu">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+              <div><strong>Email</strong><span>chunhan3@illinois.edu</span></div>
+            </a>
+          </li>
+          <li>
+            <a class="contact-item" href="https://www.linkedin.com/in/chun-han-chang-27a9ba429" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+              <div><strong>LinkedIn</strong><span>Chun-Han Chang<span class="visually-hidden"> (opens in a new tab)</span></span></div>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="year">2026</span> Chun-Han Chang</p>
+      <p><a href="#main">Back to top</a></p>
+    </div>
+  </footer>
 </body>
 </html>
