@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>College-Town Home Sales Explorer | Chun-Han Chang</title>
+  <meta name="description" content="An interactive data site built with a coding agent that answers ten business questions about 35,442 home sales near 11 university campuses.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/site.css">
+  <script src="../js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../index.html">Chun-Han Chang</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span class="nav-toggle-icon" aria-hidden="true"></span>
+        Menu
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html#work">Work</a></li>
+          <li><a href="../index.html#about">About</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <p class="breadcrumb"><a href="../index.html#work">&larr; All work</a></p>
+
+      <header class="project-header">
+        <span class="eyebrow">Data visualization &middot; Individual project</span>
+        <h1>College-Town Home Sales Explorer</h1>
+        <p class="project-summary">An interactive website that answers ten business questions about 35,442 home sales near 11 university campuses.</p>
+        <p class="hero-actions">
+          <a class="button button-primary" href="https://chang6616.github.io/campustown-home-sales-site/">Open the live site</a>
+          <a class="button button-secondary" href="https://github.com/chang6616/campustown-home-sales-site">View the code</a>
+        </p>
+
+        <dl class="facts">
+          <div>
+            <dt>Course</dt>
+            <dd>BDI 475 / ACCY 593, Website Project Part 2 (final project)</dd>
+          </div>
+          <div>
+            <dt>Date</dt>
+            <dd>Fall 2026</dd>
+          </div>
+          <div>
+            <dt>My role</dt>
+            <dd>Built the site with a coding agent over many rounds</dd>
+          </div>
+          <div>
+            <dt>Tools</dt>
+            <dd>Coding agent <span class="todo">[TODO: name the agent and model, for example &ldquo;Claude Code on the web, Opus 5.5&rdquo;]</span></dd>
+          </div>
+        </dl>
+      </header>
+
+      <div class="prose">
+        <section class="project-section" aria-labelledby="problem">
+          <h2 id="problem">The question</h2>
+          <p>The dataset holds 35,442 home sales near 11 university campuses, in 18 cities and towns across 11 states, from 2023 to early 2026.</p>
+          <p>The goal was to turn those sales into a website that answers ten specific business questions, each with a chart, and lets visitors explore the data themselves.</p>
+        </section>
+
+        <section class="project-section" aria-labelledby="what-i-did">
+          <h2 id="what-i-did">What I did</h2>
+          <p>I built the site with a coding agent over many rounds. Questions 1 to 6 always use the full dataset. Questions 7 to 10 change with the settings a visitor chooses.</p>
+
+          <div class="table-wrap" role="region" aria-labelledby="questions-caption" tabindex="0">
+            <table class="data-table data-table--text">
+              <caption id="questions-caption">The ten questions the site answers</caption>
+              <thead>
+                <tr><th scope="col">#</th><th scope="col">Question</th><th scope="col">Data used</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Q1</th><td>Which city has the highest median price?</td><td>Full dataset</td></tr>
+                <tr><th scope="row">Q2</th><td>Where do extreme sales distort the mean?</td><td>Full dataset</td></tr>
+                <tr><th scope="row">Q3</th><td>How does a price rule change the city rankings?</td><td>Full dataset</td></tr>
+                <tr><th scope="row">Q4</th><td>How did prices change from 2024 to 2025?</td><td>Full dataset</td></tr>
+                <tr><th scope="row">Q5</th><td>Where do homes sell slowest and fastest?</td><td>Full dataset</td></tr>
+                <tr><th scope="row">Q6</th><td>Where is the property tax burden highest?</td><td>Full dataset</td></tr>
+                <tr><th scope="row">Q7</th><td>Which city is cheapest for a given number of bedrooms?</td><td>Visitor&rsquo;s settings</td></tr>
+                <tr><th scope="row">Q8</th><td>Which city sells fastest in a price range?</td><td>Visitor&rsquo;s settings</td></tr>
+                <tr><th scope="row">Q9</th><td>How many sales happen in each month?</td><td>Visitor&rsquo;s settings</td></tr>
+                <tr><th scope="row">Q10</th><td>How far from campus can you buy on a budget?</td><td>Visitor&rsquo;s settings</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Interactive features</h3>
+          <ul>
+            <li><strong>Filters</strong> for area, year, bedrooms, price, distance to campus, and home features</li>
+            <li><strong>A map</strong> that filters the rest of the page</li>
+            <li><strong>Side-by-side comparison</strong> of two areas</li>
+            <li><strong>A sortable table</strong></li>
+            <li><strong>Light and dark modes</strong></li>
+            <li><strong>Shareable links</strong> that keep the filter settings</li>
+          </ul>
+        </section>
+
+        <section class="project-section" aria-labelledby="results">
+          <h2 id="results">Results</h2>
+          <p>The finished site is live on GitHub Pages.</p>
+
+          <figure class="figure figure--image">
+            <a href="https://chang6616.github.io/campustown-home-sales-site/" aria-label="Open the live College-Town Home Sales site"><img src="../assets/home-sales-screenshot.png" alt="Top of the College-Town Home Sales site. The heading reads &ldquo;What homes cost near 11 college campuses,&rdquo; with tabs for Explore, Q1 to Q6, Q7 to Q10, Insights, and Data and methods, and filters for area, year sold, bedrooms, price, miles to campus, fireplace, basement, and garage." loading="lazy" width="1918" height="945"></a>
+            <figcaption>Figure 1. The top of the live site, with its section tabs and filter bar. Select the image to open the site.</figcaption>
+          </figure>
+
+          <div class="table-wrap" role="region" aria-labelledby="keys-caption" tabindex="0">
+            <table class="data-table">
+              <caption id="keys-caption">Key numbers</caption>
+              <thead>
+                <tr><th scope="col">Item</th><th scope="col">Value</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Home sales</th><td>35,442</td></tr>
+                <tr><th scope="row">University campuses</th><td>11</td></tr>
+                <tr><th scope="row">Cities and towns</th><td>18</td></tr>
+                <tr><th scope="row">States</th><td>11</td></tr>
+                <tr><th scope="row">Period</th><td>2023 to early 2026</td></tr>
+                <tr><th scope="row">Business questions answered</th><td>10</td></tr>
+                <tr><th scope="row">Questions that respond to visitor settings</th><td>4 (Q7 to Q10)</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Key findings</h3>
+          <p><span class="todo">[TODO: two or three findings with their numbers, for example the answers to Q1 and Q4, copied from the live site]</span></p>
+        </section>
+
+        <section class="project-section" aria-labelledby="learned">
+          <h2 id="learned">What I learned and limitations</h2>
+          <p><span class="todo">[TODO: what you learned from building the site with a coding agent, for example a mistake you caught or a step that went faster]</span></p>
+          <p><span class="todo">[TODO: limitations, for example data-quality issues or the price rule]</span></p>
+        </section>
+
+        <section class="project-section" aria-labelledby="links">
+          <h2 id="links">Links</h2>
+          <ul class="link-list">
+            <li>Live site: <a href="https://chang6616.github.io/campustown-home-sales-site/">chang6616.github.io/campustown-home-sales-site</a></li>
+            <li>Code: <a href="https://github.com/chang6616/campustown-home-sales-site">github.com/chang6616/campustown-home-sales-site</a></li>
+            <li><a href="../index.html#work">&larr; Back to all work</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="year">2026</span> Chun-Han Chang</p>
+      <p><a href="#main">Back to top</a></p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -902,3 +902,5 @@ code {
 .data-table--ranked thead th:nth-child(2),
 .data-table--ranked thead th:nth-child(3) { text-align: left; }
 .data-table--ranked td:first-child { color: var(--ink-faint); }
+.project-header .hero-actions { margin-top: var(--space-5); }
+.data-table--text thead th { text-align: left; }
