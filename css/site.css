@@ -941,7 +941,7 @@ code {
 }
 .figure--modest { max-width: 32rem; margin-inline: auto; }
 
-/* Slide decks: one slide per row on phones, two per row on wider screens */
+/* Slide decks: one slide per row so the text stays readable */
 .slide-list {
   display: grid;
   gap: var(--space-5);
@@ -951,9 +951,6 @@ code {
   counter-reset: slide;
 }
 .slide-list > li + li { margin-top: 0; }
-@media (min-width: 900px) {
-  .slide-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
 .slide-list .figure { margin: 0; height: 100%; }
 .slide-list img { border: 1px solid var(--line); }
 .slide-num {
