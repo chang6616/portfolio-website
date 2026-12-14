@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Automating a Monthly Patent Review Workbook with VBA | Chun-Han Chang</title>
+  <meta name="description" content="An internship case study: redesigning a monthly patent review workbook and writing VBA to count cases automatically, saving about half an hour per review.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/site.css">
+  <script src="../js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../index.html">Chun-Han Chang</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span class="nav-toggle-icon" aria-hidden="true"></span>
+        Menu
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html#work">Work</a></li>
+          <li><a href="../index.html#about">About</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <p class="breadcrumb"><a href="../index.html#work">&larr; All work</a></p>
+      <header class="project-header">
+        <span class="eyebrow">Automation &middot; Internship case study</span>
+        <h1>Automating a Monthly Patent Review Workbook with VBA</h1>
+        <p class="project-summary">I redesigned a monthly patent review workbook and wrote VBA so Excel does the counting, saving about half an hour per review.</p>
+
+        <dl class="facts">
+          <div>
+            <dt>Context</dt>
+            <dd>Intellectual Property Department intern, Getac Technology Corporation, Taipei</dd>
+          </div>
+          <div>
+            <dt>Date</dt>
+            <dd>August 2025 to March 2026</dd>
+          </div>
+          <div>
+            <dt>My role</dt>
+            <dd>Redesigned the review workbook, built the VBA tool, and compiled patent application number formats</dd>
+          </div>
+          <div>
+            <dt>Tools</dt>
+            <dd>Microsoft Excel, VBA</dd>
+          </div>
+        </dl>
+
+        <div class="callout">
+          <p><strong>Confidentiality.</strong> The real workbook and data belong to the company and are not shown. This page describes the process only, and any sample table uses illustrative mock data.</p>
+        </div>
+      </header>
+
+      <div class="prose">
+        <section class="project-section" aria-labelledby="problem">
+          <h2 id="problem">The problem</h2>
+          <p>The monthly patent review was prepared by hand in Excel.</p>
+          <p>Each month, we downloaded that month&rsquo;s patent case data from the company&rsquo;s patent management system (EPS). Then someone had to rearrange the downloaded table by hand into the report format used for management.</p>
+          <p>They also had to count the case statistics by hand: for example, how many cases were granted or not granted, and filed or not filed.</p>
+        </section>
+
+        <section class="project-section" aria-labelledby="what-i-did">
+          <h2 id="what-i-did">What I did</h2>
+          <p>I removed both manual steps:</p>
+          <ol>
+            <li><strong>Redesigned the report table</strong> so its layout matches the EPS export. The downloaded data no longer needs to be rearranged by hand.</li>
+            <li><strong>Wrote VBA</strong> so Excel calculates the case-analysis counts automatically.</li>
+          </ol>
+
+          <figure class="figure">
+            <p class="figure-title" id="process-title">Monthly review process, before and after</p>
+            <div class="process-compare" aria-labelledby="process-title">
+              <div class="process">
+                <h4>Before</h4>
+                <ol>
+                  <li><span class="step">Download from EPS</span></li>
+                  <li><span class="step step--manual">Rearrange the table<small>By hand</small></span></li>
+                  <li><span class="step step--manual">Count granted / not granted and filed / not filed<small>By hand</small></span></li>
+                  <li><span class="step">Report</span></li>
+                </ol>
+              </div>
+              <div class="process process--after">
+                <h4>After</h4>
+                <ol>
+                  <li><span class="step">Download from EPS</span></li>
+                  <li><span class="step step--auto">Paste into the redesigned workbook<small>Same layout as the export</small></span></li>
+                  <li><span class="step step--auto">VBA calculates the counts<small>Automatic</small></span></li>
+                  <li><span class="step">Report</span></li>
+                </ol>
+              </div>
+            </div>
+            <figcaption>Figure 1. The two manual steps (red, dashed) were replaced by a paste into a matching layout and an automatic VBA count (green).</figcaption>
+          </figure>
+
+          <h3>Making records consistent</h3>
+          <p>I also compiled patent application number formats for multiple countries. I worked with the patent management software vendor to make internal records consistent with external patent systems.</p>
+        </section>
+
+        <section class="project-section" aria-labelledby="results">
+          <h2 id="results">Results</h2>
+          <p>The new workbook cut manual processing time by about half an hour per review.</p>
+
+          <div class="table-wrap" role="region" aria-labelledby="keys-caption" tabindex="0">
+            <table class="data-table">
+              <caption id="keys-caption">Key numbers</caption>
+              <thead>
+                <tr><th scope="col">Item</th><th scope="col">Value</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Time saved per review</th><td class="is-better">About 30 minutes</td></tr>
+                <tr><th scope="row">How often the review runs</th><td>Monthly</td></tr>
+                <tr><th scope="row">Manual steps removed</th><td>2 (rearranging and counting)</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>What the VBA produces</h3>
+          <p>The counts below show the kind of summary the VBA fills in. They are invented for illustration.</p>
+          <div class="table-wrap" role="region" aria-labelledby="mock-caption" tabindex="0">
+            <table class="data-table">
+              <caption id="mock-caption">Case summary (example layout)</caption>
+              <thead>
+                <tr><th scope="col">Status</th><th scope="col">Yes</th><th scope="col">No</th><th scope="col">Total</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Granted</th><td>12</td><td>8</td><td>20</td></tr>
+                <tr><th scope="row">Filed</th><td>15</td><td>5</td><td>20</td></tr>
+              </tbody>
+            </table>
+            <span class="mock-label">Illustrative mock data, not company data</span>
+          </div>
+        </section>
+
+        <section class="project-section" aria-labelledby="learned">
+          <h2 id="learned">What I learned and limitations</h2>
+          <p><span class="todo">[TODO: what you learned from automating the workbook and working with the vendor]</span></p>
+          <p><strong>Limitations</strong></p>
+          <ul>
+            <li>The real workbook and data are confidential, so this page shows the process and mock data only.</li>
+            <li>The time saving is approximate: about half an hour per review.</li>
+          </ul>
+        </section>
+
+        <section class="project-section" aria-labelledby="links">
+          <h2 id="links">Links</h2>
+          <p>The workbook belongs to the company, so it is not shared.</p>
+          <ul class="link-list">
+            <li><a href="../index.html#work">&larr; Back to all work</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="year">2026</span> Chun-Han Chang</p>
+      <p><a href="#main">Back to top</a></p>
+    </div>
+  </footer>
+</body>
+</html>
