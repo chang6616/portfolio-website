@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Talker: AI Sign Language Learning Platform | Chun-Han Chang</title>
+  <meta name="description" content="An NTNU capstone: a web platform giving real-time AI feedback on Taiwan Sign Language, tested in a pilot study with 72 tenth-grade students.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/site.css">
+  <script src="../js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../index.html">Chun-Han Chang</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span class="nav-toggle-icon" aria-hidden="true"></span>
+        Menu
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html#work">Work</a></li>
+          <li><a href="../index.html#about">About</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <p class="breadcrumb"><a href="../index.html#work">&larr; All work</a></p>
+      <header class="project-header">
+        <span class="eyebrow">Education technology &middot; Team capstone</span>
+        <h1>Sign Talker: AI Sign Language Learning Platform and Pilot Study</h1>
+        <p class="project-summary">A web platform that gives high school students real-time AI feedback on their Taiwan Sign Language, tested with 72 students. I designed the questionnaires and analyzed the study results.</p>
+
+        <dl class="facts">
+          <div>
+            <dt>Context</dt>
+            <dd>NTNU senior capstone, team of five; advisor Prof. Hsien-Sheng Hsiao</dd>
+          </div>
+          <div>
+            <dt>Date</dt>
+            <dd>July 2023 to March 2024</dd>
+          </div>
+          <div>
+            <dt>My role</dt>
+            <dd>Designed the questionnaires and analyzed the pre-test and post-test results of the pilot study</dd>
+          </div>
+          <div>
+            <dt>Tools</dt>
+            <dd><span class="todo">[TODO: tools you used for the questionnaires and analysis, for example Google Forms or SPSS]</span><br>System (team): React, MediaPipe, LSTM model</dd>
+          </div>
+        </dl>
+      </header>
+
+      <div class="prose">
+        <section class="project-section" aria-labelledby="problem">
+          <h2 id="problem">The question</h2>
+          <p>Taiwan Sign Language became a required high school course under Taiwan&rsquo;s 12-year curriculum. But classes are short and fast.</p>
+          <p>Students have few chances to practice, and teachers cannot give real-time feedback on each student&rsquo;s signing. Our team asked whether an AI practice tool could fill that gap.</p>
+        </section>
+
+        <section class="project-section" aria-labelledby="what-i-did">
+          <h2 id="what-i-did">What I did</h2>
+          <h3 class="first-sub">The system the team built</h3>
+          <p><strong>Sign Talker</strong> (AI Sign Language Recognition Learning System) is a web platform with three areas:</p>
+          <ul>
+            <li><strong>Learning:</strong> multimedia lesson videos for self-paced study, based on the Ministry of Education&rsquo;s Taiwan Sign Language textbook.</li>
+            <li><strong>Practice:</strong> the student records a sign with the webcam and gets real-time AI feedback.</li>
+            <li><strong>Test:</strong> a 10-question quiz with a score history page.</li>
+          </ul>
+          <p>The browser records the sign and sends it to a server. The server uses MediaPipe and an LSTM deep learning model to compare the movement and return feedback. Results are stored in a database.</p>
+
+          <figure class="figure figure--embed">
+            <div class="embed">
+              <iframe src="https://www.youtube-nocookie.com/embed/8ZxulhSttuc" title="Sign Talker team introduction video (in Chinese)" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <figcaption>Video 1. Team introduction video of the system (in Chinese).</figcaption>
+          </figure>
+
+          <h3>My part: the pilot study</h3>
+          <p>I designed the questionnaires and analyzed the pre-test and post-test results. The study ran with Taipei high schools under the supervision of a professional sign language teacher.</p>
+
+          <div class="table-wrap" role="region" aria-labelledby="design-caption" tabindex="0">
+            <table class="data-table data-table--text">
+              <caption id="design-caption">Study design (72 tenth-grade students)</caption>
+              <thead>
+                <tr><th scope="col">Group</th><th scope="col">Students</th><th scope="col">How they practiced</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Experimental</th><td>42</td><td>With the Sign Talker platform</td></tr>
+                <tr><th scope="row">Control</th><td>30</td><td>With the multimedia lesson videos only</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="project-section" aria-labelledby="results">
+          <h2 id="results">Results</h2>
+
+          <h3>Signing performance</h3>
+          <p>The experimental group scored higher on signing performance than the control group.</p>
+          <div class="table-wrap" role="region" aria-labelledby="perf-caption" tabindex="0">
+            <table class="data-table">
+              <caption id="perf-caption">Signing performance by group</caption>
+              <thead>
+                <tr><th scope="col">Group</th><th scope="col">n</th><th scope="col">Mean</th><th scope="col">SD</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Experimental (platform)</th><td>42</td><td class="is-better">87.86</td><td>9.76</td></tr>
+                <tr><th scope="row">Control (videos only)</th><td>30</td><td>82.33</td><td>14.24</td></tr>
+                <tr class="muted"><th scope="row">Independent t-test</th><td colspan="3">t(70) = &minus;1.95, p = .04 (as reported by the team)</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Learning motivation (MSLQ)</h3>
+          <p>The two groups showed no difference in motivation before the study (p &gt; .05). So we used ANCOVA, with the pre-test score as the covariate.</p>
+          <div class="table-wrap" role="region" aria-labelledby="mslq-caption" tabindex="0">
+            <table class="data-table">
+              <caption id="mslq-caption">MSLQ motivation after the study, adjusted for the pre-test</caption>
+              <thead>
+                <tr><th scope="col">Component</th><th scope="col">Experimental (adj. mean)</th><th scope="col">Control (adj. mean)</th><th scope="col">F</th><th scope="col">p</th><th scope="col">&eta;&sup2;</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Value</th><td class="is-better">3.74</td><td>3.36</td><td>17.43</td><td>&lt; .001</td><td>.20 (large)</td></tr>
+                <tr><th scope="row">Expectancy</th><td class="is-better">3.78</td><td>3.40</td><td>9.33</td><td>&lt; .01</td><td>.12 (medium)</td></tr>
+                <tr><th scope="row">Affect</th><td colspan="2">No significant difference</td><td>1.90</td><td>.17</td><td>&mdash;</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Effect sizes are labeled using Cohen&rsquo;s guidelines. The platform group reported higher value and expectancy motivation. Affect did not differ significantly.</p>
+
+          <h3>Poster and flyer</h3>
+          <figure class="figure figure--image">
+            <a href="../assets/signlanguage-poster.jpg" aria-label="Open the exhibition poster full size"><img src="../assets/signlanguage-poster.jpg" alt="Sign Talker exhibition poster in Chinese. The left side lists the three areas: learning, practice, and test. The right side shows the technology diagram (client, server with MediaPipe and LSTM, database), the study design with 72 students, and the result statistics." loading="lazy" width="2000" height="1415"></a>
+            <figcaption>Figure 1. The team&rsquo;s exhibition poster (in Chinese), summarizing the three areas, the technology, the study design, and the results. Select it to open full size.</figcaption>
+          </figure>
+
+          <ul class="gallery gallery--2">
+            <li>
+              <figure class="figure figure--image">
+                <a href="../assets/signlanguage-dm-1.jpg" aria-label="Open flyer side 1 full size"><img src="../assets/signlanguage-dm-1.jpg" alt="Side 1 of the Sign Talker exhibition flyer in Chinese, with the project logo, the motivation, and an About Us panel with the team and advisor." loading="lazy" width="1600" height="1035"></a>
+                <figcaption>Figure 2. Flyer, side 1 (in Chinese): the motivation and the team.</figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="figure figure--image">
+                <a href="../assets/signlanguage-dm-2.jpg" aria-label="Open flyer side 2 full size"><img src="../assets/signlanguage-dm-2.jpg" alt="Side 2 of the Sign Talker exhibition flyer in Chinese, with interface screenshots of the learning page with a lesson video, the practice page with a webcam recording area, and the score history page." loading="lazy" width="1600" height="1035"></a>
+                <figcaption>Figure 3. Flyer, side 2 (in Chinese): interface screenshots of the learning, practice, and score pages.</figcaption>
+              </figure>
+            </li>
+          </ul>
+        </section>
+
+        <section class="project-section" aria-labelledby="learned">
+          <h2 id="learned">What I learned and limitations</h2>
+          <p><span class="todo">[TODO: what you learned from designing the questionnaires and analyzing the study]</span></p>
+          <p><strong>Limitations</strong></p>
+          <ul>
+            <li>This was a pilot study with 72 students, and the two groups were different sizes (42 and 30).</li>
+            <li>The platform ran on a local server for the study and is no longer online.</li>
+          </ul>
+        </section>
+
+        <section class="project-section" aria-labelledby="links">
+          <h2 id="links">Links</h2>
+          <ul class="link-list">
+            <li>Code: <a href="https://github.com/nyy100604/signlanguage">Team repository on GitHub</a> (front end in React; commits by a teammate)</li>
+            <li>Video: <a href="https://www.youtube.com/watch?v=8ZxulhSttuc">Team introduction video on YouTube</a> (in Chinese; uploaded by a teammate)</li>
+            <li><a href="../index.html#work">&larr; Back to all work</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="year">2026</span> Chun-Han Chang</p>
+      <p><a href="#main">Back to top</a></p>
+    </div>
+  </footer>
+</body>
+</html>
