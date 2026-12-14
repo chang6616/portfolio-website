@@ -895,3 +895,10 @@ code {
   overflow-wrap: anywhere;
 }
 .schema-node--fact code { background: transparent; border-color: rgba(255,255,255,0.3); color: #fff; }
+
+/* Ranked tables: let the text columns wrap so numbers keep room */
+.data-table--ranked tbody th,
+.data-table--ranked td:nth-child(3) { white-space: normal; min-width: 8.5rem; text-align: left; }
+.data-table--ranked thead th:nth-child(2),
+.data-table--ranked thead th:nth-child(3) { text-align: left; }
+.data-table--ranked td:first-child { color: var(--ink-faint); }
