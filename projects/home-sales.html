@@ -59,7 +59,7 @@
           </div>
           <div>
             <dt>Tools</dt>
-            <dd>Coding agent <span class="todo">[TODO: name the agent and model, for example &ldquo;Claude Code on the web, Opus 5.5&rdquo;]</span></dd>
+            <dd>Claude Code on the web (Opus 5.5), pandas for independent verification</dd>
           </div>
         </dl>
       </header>
@@ -135,13 +135,67 @@
           </div>
 
           <h3>Key findings</h3>
-          <p><span class="todo">[TODO: two or three findings with their numbers, for example the answers to Q1 and Q4, copied from the live site]</span></p>
+          <p>All numbers below come from the site after its data rules are applied.</p>
+
+          <div class="result-card">
+            <div>
+              <h4>Q1: Davis is the most expensive; Champaign-Urbana is the most affordable</h4>
+              <p class="result-sub">Median sale price by city</p>
+            </div>
+            <dl class="stat-grid">
+              <div class="stat-accent"><dt>Davis, CA</dt><dd>$889,000</dd></div>
+              <div><dt>Champaign, IL</dt><dd>$240,000</dd></div>
+              <div><dt>Urbana, IL</dt><dd>$229,900</dd></div>
+              <div><dt>Davis sales</dt><dd>941</dd></div>
+            </dl>
+            <p class="result-note">Davis, CA has the highest median of all 18 cities. Champaign and Urbana, home of the University of Illinois, have the two lowest.</p>
+          </div>
+
+          <div class="result-card">
+            <div>
+              <h4>Q4: Illinois rose the most from 2024 to 2025</h4>
+              <p class="result-sub">Change in median sale price by campus area</p>
+            </div>
+            <dl class="stat-grid">
+              <div class="stat-accent"><dt>University of Illinois</dt><dd>+7.6%</dd></div>
+              <div><dt>UNC Chapel Hill</dt><dd>&minus;4.6%</dd></div>
+            </dl>
+            <p class="result-note">The University of Illinois area had the largest increase, and UNC Chapel Hill had the largest drop.</p>
+          </div>
+
+          <div class="result-card">
+            <div>
+              <h4>Q6: Why data rules matter</h4>
+              <p class="result-sub">Total annual property tax as a percent of total sale price</p>
+            </div>
+            <dl class="stat-grid">
+              <div><dt>Virginia, raw data</dt><dd>46.91%</dd></div>
+              <div><dt>Virginia, after rule</dt><dd>0.77%</dd></div>
+              <div class="stat-accent"><dt>Illinois, after rule (highest)</dt><dd>1.93%</dd></div>
+            </dl>
+            <p class="result-note">On the raw data, the University of Virginia looked like it had a 46.91% property tax burden, because of a single $1,000,000,000 tax bill. After the tax rule, the University of Illinois has the highest burden, and Virginia falls to 0.77%.</p>
+          </div>
         </section>
 
         <section class="project-section" aria-labelledby="learned">
           <h2 id="learned">What I learned and limitations</h2>
-          <p><span class="todo">[TODO: what you learned from building the site with a coding agent, for example a mistake you caught or a step that went faster]</span></p>
-          <p><span class="todo">[TODO: limitations, for example data-quality issues or the price rule]</span></p>
+          <ul>
+            <li><strong>An agent saves a lot of work, but I still have to check its output.</strong> It built a full interactive site that I could not have written myself in the same time. But every result felt a bit like opening a blind box, because I could not see how it was built.</li>
+            <li><strong>I caught real mistakes.</strong>
+              <ul>
+                <li>The agent reported that the map worked, but the live site showed &ldquo;API KEY REQUIRED&rdquo;. The map service needed a key that the agent&rsquo;s test environment could not reach.</li>
+                <li>When cities tied in Q8, the answer showed only the first city&rsquo;s sale count.</li>
+                <li>An early draft hand-typed three numbers instead of computing them, which broke my own rule: &ldquo;Never invent or estimate numbers.&rdquo;</li>
+              </ul>
+            </li>
+            <li><strong>I verified every number independently.</strong> I built a separate answer key in pandas and compared all 619 numbers the site computes for Q1 to Q10. There were 0 differences.</li>
+          </ul>
+          <p><strong>Limitations</strong></p>
+          <ul>
+            <li>Prices use sales from $10,000 to $5,000,000 (35,371 of 35,442 sales), except Q2 and the &ldquo;all rows&rdquo; half of Q3.</li>
+            <li>Days on market uses only sales with both a list date and a contract date (28,028 sales).</li>
+            <li>The data is a snapshot collected in March 2026, so the 2026 numbers cover only part of the year.</li>
+          </ul>
         </section>
 
         <section class="project-section" aria-labelledby="links">
