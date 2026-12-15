@@ -34,6 +34,11 @@
     <div class="container">
       <p class="breadcrumb"><a href="../index.html#work">&larr; All work</a></p>
 
+      <div class="project-layout">
+        <aside class="project-media">
+          <div class="project-media-panel" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/></svg></div>
+        </aside>
+        <div class="project-body">
       <header class="project-header">
         <span class="eyebrow">Data engineering &middot; Team project</span>
         <h1>Career Trade-off Data Warehouse</h1>
@@ -117,7 +122,7 @@
                 <span class="schema-join">LEFT JOIN</span>
               </li>
             </ul>
-            <figcaption>Figure 1. The fact table sits at the center, and every enrichment joins to it with a LEFT JOIN. Living cost feeds the balance score; skills and benefits are context only. The blue skills dimension is the part I built.</figcaption>
+            <figcaption>Figure 1. The fact table sits at the center, and every enrichment joins to it with a LEFT JOIN. Living cost feeds the balance score; skills and benefits are context only. The skills dimension marked &ldquo;My part&rdquo; is the part I built.</figcaption>
           </figure>
 
           <h3>The balance score</h3>
@@ -179,7 +184,7 @@
           </div>
           <p>General and Operations Managers fill seven of the top ten spots. Salary and living cost are annual, rounded to whole dollars; jobs is existing employment; the score is the balance score, rounded to two decimals.</p>
 
-          <figure class="figure figure--image">
+          <figure class="figure figure--image figure--pull-left">
             <a href="../assets/554-query-results.png" aria-label="Open the DuckDB query output full size"><img src="../assets/554-query-results.png" alt="Terminal output of the DuckDB ranking query listing the top 10 occupation-area rows with area code, area title, occupation code and title, annual salary, employment, annual living cost, top three skills, balance score, and rank." loading="lazy" width="1620" height="286"></a>
             <figcaption>Figure 2. The original DuckDB output for the same ten rows, including the top three skills for each occupation. Select the image to open it full size.</figcaption>
           </figure>
@@ -222,7 +227,7 @@
                 <div class="bar-row"><div class="bar-track"><span class="bar bar-b" style="--value: 55%"></span></div><span class="bar-value">55</span></div>
               </li>
             </ul>
-            <figcaption>Figure 3. Each pair of bars is scaled to the &ldquo;before&rdquo; value. The optimized query processed 27.05 MB instead of 37.41 MB, and used 55 slot-ms instead of 100. The blue bar marks the main saving: data processed.</figcaption>
+            <figcaption>Figure 3. Each pair of bars is scaled to the &ldquo;before&rdquo; value. The optimized query processed 27.05 MB instead of 37.41 MB, and used 55 slot-ms instead of 100. The dark navy bar marks the main saving: data processed.</figcaption>
           </figure>
 
           <div class="table-wrap" role="region" aria-labelledby="opt-caption" tabindex="0">
@@ -264,6 +269,8 @@
             <li><a href="../index.html#work">&larr; Back to all work</a></li>
           </ul>
         </section>
+      </div>
+        </div>
       </div>
     </div>
   </main>
