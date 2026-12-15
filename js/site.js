@@ -1,4 +1,4 @@
-// Shared script for every page: mobile menu toggle and header border on scroll.
+// Shared script for every page: mobile menu toggle, header border on scroll, and the "Top" button.
 (function () {
   document.documentElement.classList.remove("no-js");
 
@@ -39,6 +39,26 @@
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
   }
+
+  // Small "Top" button, bottom right, that appears after scrolling down.
+  var topButton = document.createElement("button");
+  topButton.type = "button";
+  topButton.className = "to-top";
+  topButton.textContent = "Top";
+  topButton.setAttribute("aria-label", "Back to the top of the page");
+  document.body.appendChild(topButton);
+
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  topButton.addEventListener("click", function () {
+    window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+    var skip = document.querySelector(".brand");
+    if (skip) skip.focus({ preventScroll: true });
+  });
+  var onScrollTop = function () {
+    topButton.classList.toggle("is-visible", window.scrollY > 500);
+  };
+  onScrollTop();
+  window.addEventListener("scroll", onScrollTop, { passive: true });
 
   var year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
