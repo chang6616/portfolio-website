@@ -418,6 +418,25 @@ p:last-child { margin-bottom: 0; }
   color: var(--ink-faint);
 }
 
+/* Small, quiet label above the row, in the same style as the captions */
+.life-intro { margin-top: var(--space-8); }
+.life-intro + .life-row { margin-top: var(--space-4); }
+.life-label {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+.life-note {
+  margin: var(--space-1) 0 0;
+  font-size: 0.85rem;
+  color: var(--ink-faint);
+}
+
 @media (min-width: 640px) {
   .life-row {
     display: grid;
@@ -429,6 +448,7 @@ p:last-child { margin-bottom: 0; }
 @media (min-width: 768px) {
   .hero { padding-block: var(--space-7) var(--space-9); }
   .life-row { margin-top: var(--space-9); }
+  .life-intro { margin-top: var(--space-9); }
 }
 
 /* ---------- About ---------- */
