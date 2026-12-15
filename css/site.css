@@ -3,7 +3,7 @@
    Shared stylesheet for every page.
 
    Design round 2. Layout ideas from hardholy.com (found on siteinspire.com):
-   scattered collage, asymmetric narrow text column, generous white space,
+   asymmetric narrow text column, generous white space,
    an editorial numbered work list, and split project pages with a sticky
    main image. Colors are the site's own: warm off-white paper, soft dark
    navy text, and baby blue for every decorative line, button and shape.
@@ -356,15 +356,13 @@ p:last-child { margin-bottom: 0; }
 .section-heading p { margin-top: var(--space-4); }
 
 /* ---------- Hero ---------- */
-.hero { padding-block: var(--space-5) var(--space-8); }
+.hero { padding-block: var(--space-6) var(--space-8); }
 
-.hero-grid { display: grid; gap: var(--space-6); }
-.hero-text { order: 2; container-type: inline-size; }
-.collage { order: 1; }
+.hero-text { max-width: 46rem; container-type: inline-size; }
 
 .hero-title {
   font-size: clamp(2.4rem, 10.5vw, 5rem);          /* fallback */
-  font-size: clamp(2.4rem, 14.6cqi, 7.5rem);       /* longest line fills the column */
+  font-size: clamp(2.4rem, 14.6cqi, 7rem);         /* longest line fills the column */
   line-height: 0.98;
   letter-spacing: -0.02em;
 }
@@ -385,119 +383,52 @@ p:last-child { margin-bottom: 0; }
   margin-top: var(--space-6);
 }
 
-/* Scattered collage: six pieces of different shapes and sizes, a few tilted,
-   floating over one flat baby-blue shape. Phones show three pieces. */
-.collage {
-  position: relative;
+/* Life collages: one row of three equal portrait images with small captions
+   (photo layout inspired by fume-studio.com). Phones: a strip that scrolls
+   sideways inside itself, so the page never does. */
+.life-row {
+  display: flex;
+  gap: 10px;
+  margin-top: var(--space-8);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--blue) transparent;
+  padding-bottom: var(--space-3);
+}
+.life-item {
+  flex: 0 0 70vw;
+  margin: 0;
+  scroll-snap-align: start;
+}
+.life-item img {
   width: 100%;
-  max-width: 24rem;
-  margin-inline: auto;
-  aspect-ratio: 1 / 0.9;
-}
-.collage-shape {
-  position: absolute;
-  top: 8%;
-  left: 14%;
-  width: 70%;
-  height: auto;
-}
-.collage-piece {
-  position: absolute;
+  aspect-ratio: 4 / 5;
   object-fit: cover;
-  box-shadow: 0 6px 18px rgba(31, 42, 55, 0.14);
+  object-position: center;
 }
-/* Phone arrangement: circle, rectangle and one tall collage */
-.collage-circle {
-  top: 2%;
-  right: 4%;
-  width: 46%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  z-index: 3;
+.life-item figcaption {
+  margin-top: var(--space-2);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-align: left;
+  color: var(--ink-faint);
 }
-.collage-rect {
-  top: 42%;
-  left: 0;
-  width: 58%;
-  aspect-ratio: 4 / 3;
-  transform: rotate(-3deg);
-  z-index: 2;
-}
-.collage-life-2 {
-  top: 0;
-  left: 10%;
-  width: 28%;
-  aspect-ratio: 9 / 16;
-  transform: rotate(4deg);
-  z-index: 1;
-}
-.collage-life-1,
-.collage-life-3,
-.collage-small { display: none; }
 
+@media (min-width: 640px) {
+  .life-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    overflow: visible;
+    padding-bottom: 0;
+  }
+}
 @media (min-width: 768px) {
   .hero { padding-block: var(--space-7) var(--space-9); }
-  .hero-grid {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-    gap: var(--space-6);
-    align-items: center;
-  }
-  .hero-text { order: 1; }
-  .collage { order: 2; max-width: 38rem; aspect-ratio: 1 / 1.08; margin: 0; justify-self: end; }
-  .collage-shape { top: 16%; left: 12%; width: 74%; }
-
-  .collage-life-1,
-  .collage-life-3,
-  .collage-small { display: block; }
-
-  .collage-life-1 {               /* September: tall, top left */
-    top: 3%;
-    left: 2%;
-    width: 21%;
-    aspect-ratio: 9 / 16;
-    transform: rotate(-5deg);
-    z-index: 2;
-  }
-  .collage-circle {               /* sign club: circle, top middle */
-    top: 0;
-    left: 27%;
-    right: auto;
-    width: 40%;
-    z-index: 3;
-  }
-  .collage-life-2 {               /* October: tall, right */
-    top: 12%;
-    left: auto;
-    right: 1%;
-    width: 22%;
-    transform: rotate(4deg);
-    z-index: 2;
-  }
-  .collage-rect {                 /* band: rectangle, lower left */
-    top: 47%;
-    left: 6%;
-    width: 50%;
-    transform: rotate(-2deg);
-    z-index: 4;
-  }
-  .collage-life-3 {               /* November: tall, lower middle-right */
-    top: 52%;
-    left: 58%;
-    width: 19%;
-    aspect-ratio: 9 / 16;
-    transform: rotate(-3deg);
-    z-index: 3;
-  }
-  .collage-small {                /* flyer: small rectangle, bottom */
-    top: auto;
-    bottom: 0;
-    left: 30%;
-    width: 34%;
-    aspect-ratio: 3 / 2;
-    transform: rotate(2.5deg);
-    z-index: 5;
-    border: 5px solid var(--paper);
-  }
+  .life-row { margin-top: var(--space-9); }
 }
 
 /* ---------- About ---------- */
