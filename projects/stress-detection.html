@@ -34,6 +34,14 @@
     <div class="container">
       <p class="breadcrumb"><a href="../index.html#work">&larr; All work</a></p>
 
+      <div class="project-layout">
+        <aside class="project-media">
+          <figure class="figure figure--image figure--main">
+            <img src="../assets/stress-overall-metrics.png" alt="Bar chart from Mathematica comparing accuracy, precision, recall, and F1 for the LIWC model and the full-text model" width="1806" height="1597">
+            <figcaption>Accuracy, precision, recall, and F1 for both models, as exported from Mathematica. The charts in the text give the exact numbers.</figcaption>
+          </figure>
+        </aside>
+        <div class="project-body">
       <header class="project-header">
         <span class="eyebrow">Text analytics &middot; Team project</span>
         <h1>Detecting Stress in Reddit Posts: LIWC vs. Full-Text Models</h1>
@@ -134,7 +142,7 @@
                 <div class="bar-row"><div class="bar-track"><span class="bar bar-b" style="--value: 72.5%"></span></div><span class="bar-value">72.5%</span></div>
               </li>
             </ul>
-            <figcaption>Figure 1. Model A (gray) and Model B (black) on the same 715 held-out test segments. Each bar runs from 0% to 100%. The exact numbers are in the table below.</figcaption>
+            <figcaption>Figure 1. Model A (gray) and Model B (blue) on the same 715 held-out test segments. Each bar runs from 0% to 100%. The exact numbers are in the table below.</figcaption>
           </figure>
 
           <div class="table-wrap" role="region" aria-labelledby="test-caption" tabindex="0">
@@ -257,12 +265,12 @@
                 <div class="bar-row bar-row--hl"><div class="bar-track"><span class="bar bar-hl" style="--value: 76.9%"></span></div><span class="bar-value">76.9%</span></div>
               </li>
             </ul>
-            <figcaption>Figure 4. Accuracy for the seven communities with at least 50 test segments. Three smaller communities, almosthomeless (n = 19), stress (n = 14), and food_pantry (n = 6), are too small to interpret and are left out. The blue bar marks the biggest gap, in homeless.</figcaption>
+            <figcaption>Figure 4. Accuracy for the seven communities with at least 50 test segments. Three smaller communities, almosthomeless (n = 19), stress (n = 14), and food_pantry (n = 6), are too small to interpret and are left out. The dark navy bar marks the biggest gap, in homeless.</figcaption>
           </figure>
 
           <p>Homeless also had the largest gap in stress recall: 50.0% for Model A vs. 72.2% for Model B. That rests on only 18 stress segments, so it is a lead to follow up, not a firm finding.</p>
 
-          <figure class="figure figure--image">
+          <figure class="figure figure--image figure--pull-left">
             <a href="../assets/stress-recall-by-community-cropped.png" aria-label="Open the recall chart full size"><img src="../assets/stress-recall-by-community-cropped.png" alt="Horizontal bar chart of stress-class recall by community for Model A in blue and Model B in orange. In the homeless community, recall is 50.0% for Model A and 72.2% for Model B. Communities marked with an asterisk have too few stress segments to interpret." loading="lazy" width="1580" height="1040"></a>
             <figcaption>Figure 5. Stress-class recall by community, as exported from Mathematica (Model A in blue, Model B in orange). Each label shows the number of stress segments; communities marked with an asterisk are too small to interpret. Select the chart to open it full size.</figcaption>
           </figure>
@@ -291,6 +299,8 @@
             <li><a href="../index.html#work">&larr; Back to all work</a></li>
           </ul>
         </section>
+      </div>
+        </div>
       </div>
     </div>
   </main>
